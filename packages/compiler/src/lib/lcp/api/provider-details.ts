@@ -3,11 +3,11 @@ import { openrouter } from "@openrouter/ai-sdk-provider";
 export const providerDetails: Record<
   string,
   {
-    name: string; // Display name (e.g., "Groq", "Google")
-    apiKeyEnvVar?: string; // Environment variable name (e.g., "GROQ_API_KEY")
-    apiKeyConfigKey?: string; // Config key if applicable (e.g., "llm.groqApiKey")
-    getKeyLink: string; // Link to get API key
-    docsLink: string; // Link to API docs for troubleshooting
+    name: string;
+    apiKeyEnvVar?: string;
+    apiKeyConfigKey?: string;
+    getKeyLink: string;
+    docsLink: string;
   }
 > = {
   groq: {
@@ -33,8 +33,8 @@ export const providerDetails: Record<
   },
   ollama: {
     name: "Ollama",
-    apiKeyEnvVar: undefined, // Ollama doesn't require an API key
-    apiKeyConfigKey: undefined, // Ollama doesn't require an API key
+    apiKeyEnvVar: undefined,
+    apiKeyConfigKey: undefined,
     getKeyLink: "https://ollama.com/download",
     docsLink: "https://github.com/ollama/ollama/tree/main/docs",
   },
@@ -44,6 +44,20 @@ export const providerDetails: Record<
     apiKeyConfigKey: "llm.mistralApiKey",
     getKeyLink: "https://console.mistral.ai",
     docsLink: "https://docs.mistral.ai",
+  },
+  openai: {
+    name: "OpenAI",
+    apiKeyEnvVar: "OPENAI_API_KEY",
+    apiKeyConfigKey: "llm.openaiApiKey",
+    getKeyLink: "https://platform.openai.com/api-keys",
+    docsLink: "https://platform.openai.com/docs/guides/error-codes",
+  },
+  anthropic: {
+    name: "Anthropic",
+    apiKeyEnvVar: "ANTHROPIC_API_KEY",
+    apiKeyConfigKey: "llm.anthropicApiKey",
+    getKeyLink: "https://console.anthropic.com/settings/keys",
+    docsLink: "https://docs.anthropic.com/en/api/errors",
   },
   "lingo.dev": {
     name: "Lingo.dev",
